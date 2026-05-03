@@ -1,0 +1,81 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User account information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["client", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Consultation booking details",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string" },
+        "clientName": { "type": "string" },
+        "clientEmail": { "type": "string" },
+        "serviceType": { "type": "string" },
+        "amount": { "type": "number" },
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "paid", "confirmed", "completed", "canceled"] },
+        "paymentRef": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientId", "serviceType", "amount", "date", "time", "status", "paymentRef"]
+    },
+    "Case": {
+      "title": "Legal Case",
+      "description": "Management of a client's legal case",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "ongoing", "completed"] },
+        "notes": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientId", "title", "status"]
+    },
+    "Payment": {
+      "title": "Payment Log",
+      "description": "Historical log of Paystack transactions",
+      "type": "object",
+      "properties": {
+        "reference": { "type": "string" },
+        "amount": { "type": "number" },
+        "status": { "type": "string" },
+        "clientId": { "type": "string" },
+        "bookingId": { "type": "string" },
+        "verifiedAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Stores user profiles and roles"
+    },
+    "/bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Stores all consultation bookings"
+    },
+    "/cases/{caseId}": {
+      "schema": "Case",
+      "description": "Stores legal case tracking data"
+    },
+    "/payments/{paymentId}": {
+      "schema": "Payment",
+      "description": "Stores transaction references for verification logs"
+    }
+  }
+}
